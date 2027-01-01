@@ -14,10 +14,30 @@ GALLERY = ROOT / "data" / "gallery.json"
 SITEMAP = ROOT / "sitemap.xml"
 MUSIC = ROOT / "music"
 SITE = "https://clononly.com"
+SITE_TITLE = "Clon - Clon Only"
 SITE_DESCRIPTION = (
-    "Clon Only - msanii wa Afrobeats na Bongo Flava kutoka Tanzania. "
-    "Official site of Clon Only, the Tanzanian Afrobeats and Bongo Flava artist."
+    "Clon (Clon Only) is a Tanzanian singer-songwriter blending Afrobeats, Bongo Flava and R&B. "
+    "Stream the latest music, watch videos and book Clon."
 )
+BASE_KEYWORDS = [
+    "Clon",
+    "Clon Only",
+    "ClonOnly",
+    "Clon music",
+    "Clon Tanzania",
+    "Clon Bongo Flava",
+    "Clon Afrobeats",
+    "Ng'honoli Zengo Kacheli",
+    "The Genie Star",
+]
+ARTIST_ALTERNATE_NAMES = [
+    "Clon",
+    "Clon Only",
+    "ClonOnly",
+    "CLON",
+    "Ng'honoli Zengo Kacheli",
+    "The Genie Star",
+]
 ARTIST_SAME_AS = [
     "https://open.spotify.com/artist/0dAoBT13AT860vuvz4Bzip",
     "https://music.apple.com/tz/artist/clon/1726079036",
@@ -51,6 +71,35 @@ def slug_for(release, overrides):
 
 def page_url(release, overrides):
     return f"{SITE}/music/{slug_for(release, overrides)}/"
+
+
+def unique_keywords(parts):
+    seen = set()
+    ordered = []
+    for part in parts:
+        if part and part not in seen:
+            seen.add(part)
+            ordered.append(part)
+    return ", ".join(ordered)
+
+
+def home_keywords(releases, overrides):
+    titles = [display(release, overrides)[0] for release in releases]
+    return unique_keywords(BASE_KEYWORDS + titles)
+
+
+def release_keywords(title):
+    return unique_keywords([
+        title,
+        f"{title} Clon",
+        f"{title} Clon Only",
+        f"Clon {title} audio",
+        f"Clon {title} lyrics",
+        "Clon",
+        "Clon Only",
+        "The Genie Star",
+        "Ng'honoli Zengo Kacheli",
+    ])
 
 
 def display(release, overrides):
@@ -119,16 +168,18 @@ def render_single(release, overrides):
 
 
 def render_jsonld(releases, overrides):
+    keywords = home_keywords(releases, overrides)
     graph = [
         {
             "@type": "MusicGroup",
             "@id": "https://clononly.com/#artist",
             "name": "Clon Only",
-            "alternateName": ["CLON", "Clon"],
+            "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "url": "https://clononly.com/",
             "logo": "https://clononly.com/images/logo-512.png",
             "image": "https://clononly.com/images/og.jpg",
             "description": SITE_DESCRIPTION,
+            "keywords": keywords,
             "genre": ["Afrobeats", "Bongo Flava", "R&B"],
             "foundingLocation": {"@type": "Place", "name": "Tanzania"},
             "email": "business@clononly.com",
@@ -140,18 +191,19 @@ def render_jsonld(releases, overrides):
             "@type": "Person",
             "@id": "https://clononly.com/#person",
             "name": "Ng'honoli Zengo Kacheli",
-            "alternateName": ["Clon", "Clon Only"],
+            "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "jobTitle": "Singer-songwriter",
             "description": "Clon - Musician from Tanzania",
             "nationality": "Tanzania",
             "url": "https://clononly.com/",
+            "keywords": keywords,
             "sameAs": list(ARTIST_SAME_AS),
         },
         {
             "@type": "Organization",
             "@id": "https://clononly.com/#organization",
             "name": "Clon Only",
-            "alternateName": "CLON",
+            "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "url": "https://clononly.com/",
             "email": "business@clononly.com",
             "logo": {
@@ -165,10 +217,11 @@ def render_jsonld(releases, overrides):
         {
             "@type": "WebSite",
             "@id": "https://clononly.com/#website",
-            "name": "Clon Only",
-            "alternateName": "CLON",
+            "name": "Clon",
+            "alternateName": "Clon Only",
             "url": "https://clononly.com/",
             "description": SITE_DESCRIPTION,
+            "keywords": keywords,
             "inLanguage": ["en", "sw"],
             "publisher": {"@id": "https://clononly.com/#organization"},
         },
@@ -251,13 +304,16 @@ def release_jsonld(release, overrides):
         "url": url,
         "image": SITE + "/" + release["cover"],
         "datePublished": release.get("year"),
-        "description": f"{title} by Clon Only. {meta}. {SITE_DESCRIPTION}",
+        "description": f"Clon (Clon Only). {title}. {meta}. {SITE_DESCRIPTION}",
+        "keywords": release_keywords(title),
         "inLanguage": ["en", "sw"],
         "byArtist": {
             "@type": "MusicGroup",
             "@id": SITE + "/#artist",
             "name": "Clon Only",
+            "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "url": SITE + "/",
+            "keywords": release_keywords(title),
             "sameAs": list(ARTIST_SAME_AS),
         },
         "sameAs": [release["spotifyUrl"], release["appleUrl"]],
@@ -270,11 +326,12 @@ def release_jsonld(release, overrides):
         "@type": "Person",
         "@id": SITE + "/#person",
         "name": "Ng'honoli Zengo Kacheli",
-        "alternateName": ["Clon", "Clon Only"],
+        "alternateName": list(ARTIST_ALTERNATE_NAMES),
         "jobTitle": "Singer-songwriter",
         "description": "Clon - Musician from Tanzania",
         "nationality": "Tanzania",
         "url": SITE + "/",
+        "keywords": release_keywords(title),
         "sameAs": list(ARTIST_SAME_AS),
     }
     crumbs = {
@@ -294,22 +351,25 @@ def render_release_page(release, overrides):
     url = page_url(release, overrides)
     cover = "/" + release["cover"]
     safe_title = html.escape(title)
-    description = html.escape(f"{title} by Clon Only. {meta}. {SITE_DESCRIPTION}")
+    page_title = html.escape(f"{title} - Clon | Clon Only")
+    description = html.escape(f"Clon (Clon Only). {title}. {meta}. {SITE_DESCRIPTION}")
+    keywords = html.escape(release_keywords(title), quote=True)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{safe_title} | Clon Only</title>
+  <title>{page_title}</title>
   <meta name="description" content="{description}">
+  <meta name="keywords" content="{keywords}">
   <meta name="theme-color" content="#070707">
   <meta name="author" content="Ng'honoli Zengo Kacheli">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="en" href="{url}">
   <link rel="alternate" hreflang="sw" href="{url}">
   <meta property="og:type" content="music.song">
-  <meta property="og:site_name" content="Clon Only">
-  <meta property="og:title" content="{safe_title} | Clon Only">
+  <meta property="og:site_name" content="{SITE_TITLE}">
+  <meta property="og:title" content="{page_title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{SITE}/{html.escape(release["cover"], quote=True)}">
@@ -317,6 +377,8 @@ def render_release_page(release, overrides):
   <meta property="og:locale:alternate" content="sw_TZ">
   <meta name="twitter:site" content="@mrclononly">
   <meta name="twitter:creator" content="@mrclononly">
+  <meta name="twitter:title" content="{page_title}">
+  <meta name="twitter:description" content="{description}">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
@@ -535,6 +597,12 @@ def render():
     featured = next(r for r in releases if r.get("featured"))
     singles = [r for r in releases if not r.get("featured")]
     page = INDEX.read_text()
+    page = re.sub(
+        r'<meta name="keywords" content="[^"]*">',
+        f'<meta name="keywords" content="{html.escape(home_keywords(releases, overrides), quote=True)}">',
+        page,
+        count=1,
+    )
     page = replace_between(page, "<!-- releases:jsonld -->", "<!-- /releases:jsonld -->", render_jsonld(releases, overrides))
     page = replace_between(page, "<!-- releases:album -->", "<!-- /releases:album -->", render_album(featured, overrides))
     singles_html = "\n".join(render_single(r, overrides) for r in singles)
