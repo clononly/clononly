@@ -17,8 +17,13 @@ SITE = "https://clononly.com"
 SITE_TITLE = "Clon - Clon Only"
 SITE_DESCRIPTION = (
     "Clon (Clon Only) is a Tanzanian singer-songwriter blending Afrobeats, Bongo Flava and R&B. "
-    "Stream the latest music, watch videos and book Clon."
+    "Stream the latest music, watch videos and book Clon. "
+    "Clon Only - msanii wa Afrobeats na Bongo Flava kutoka Tanzania. "
+    "Clon Only, the Tanzanian Afrobeats and Bongo Flava artist."
 )
+ARTIST_NAMES = ["Clon Only", "Clon"]
+WEBSITE_NAMES = ["Clon", "Clon Only"]
+WEBSITE_ALTERNATE_NAMES = ["Clon Only", "CLON"]
 BASE_KEYWORDS = [
     "Clon",
     "Clon Only",
@@ -173,7 +178,7 @@ def render_jsonld(releases, overrides):
         {
             "@type": "MusicGroup",
             "@id": "https://clononly.com/#artist",
-            "name": "Clon Only",
+            "name": list(ARTIST_NAMES),
             "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "url": "https://clononly.com/",
             "logo": "https://clononly.com/images/logo-512.png",
@@ -217,8 +222,8 @@ def render_jsonld(releases, overrides):
         {
             "@type": "WebSite",
             "@id": "https://clononly.com/#website",
-            "name": "Clon",
-            "alternateName": "Clon Only",
+            "name": list(WEBSITE_NAMES),
+            "alternateName": list(WEBSITE_ALTERNATE_NAMES),
             "url": "https://clononly.com/",
             "description": SITE_DESCRIPTION,
             "keywords": keywords,
@@ -304,13 +309,13 @@ def release_jsonld(release, overrides):
         "url": url,
         "image": SITE + "/" + release["cover"],
         "datePublished": release.get("year"),
-        "description": f"Clon (Clon Only). {title}. {meta}. {SITE_DESCRIPTION}",
+        "description": f"{title} by Clon Only. {meta}. {SITE_DESCRIPTION}",
         "keywords": release_keywords(title),
         "inLanguage": ["en", "sw"],
         "byArtist": {
             "@type": "MusicGroup",
             "@id": SITE + "/#artist",
-            "name": "Clon Only",
+            "name": list(ARTIST_NAMES),
             "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "url": SITE + "/",
             "keywords": release_keywords(title),
@@ -352,7 +357,7 @@ def render_release_page(release, overrides):
     cover = "/" + release["cover"]
     safe_title = html.escape(title)
     page_title = html.escape(f"{title} - Clon | Clon Only")
-    description = html.escape(f"Clon (Clon Only). {title}. {meta}. {SITE_DESCRIPTION}")
+    description = html.escape(f"{title} by Clon Only. {meta}. {SITE_DESCRIPTION}")
     keywords = html.escape(release_keywords(title), quote=True)
     return f'''<!DOCTYPE html>
 <html lang="en">
