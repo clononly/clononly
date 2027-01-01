@@ -11,7 +11,8 @@
       "spotifyUrl": "https://open.spotify.com/album/1I2cD30o3tZvG3Z9UsLYZB",
       "schemaType": "MusicAlbum",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/b1/c6/dab1c6c2-5851-44bb-c53a-5adcfbc34ab4/mzaf_5766238850594473673.plus.aac.p.m4a",
-      "previewTrack": "Peace Unto You"
+      "previewTrack": "Peace Unto You",
+      "slug": "00-00am"
     },
     {
       "collectionId": "6825091645",
@@ -22,7 +23,8 @@
       "spotifyUrl": "https://open.spotify.com/album/69jZNz1mrHhwj2pX3NvItn",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/d6/91/77d6913e-b491-8d53-3bd3-4d957aa9053f/mzaf_13065298285186195564.plus.aac.p.m4a",
-      "previewTrack": "Bantu Queen"
+      "previewTrack": "Bantu Queen",
+      "slug": "bantu-queen"
     },
     {
       "collectionId": "6782445236",
@@ -33,7 +35,8 @@
       "spotifyUrl": "https://open.spotify.com/album/5TSjjbkDWxWXEAOWk0RfMb",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/7e/07/237e07b7-ad48-caf0-879a-dc5a7fe15417/mzaf_1319553650674992583.plus.aac.p.m4a",
-      "previewTrack": "Dimension"
+      "previewTrack": "Dimension",
+      "slug": "dimension"
     },
     {
       "collectionId": "1890132366",
@@ -44,7 +47,8 @@
       "spotifyUrl": "https://open.spotify.com/album/2MBSLKakKkMDEnSgEo0tM9",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/db/4d/a0db4d09-db04-8e15-3833-856f9a8da314/mzaf_10166967917833685156.plus.aac.p.m4a",
-      "previewTrack": "Body Move"
+      "previewTrack": "Body Move",
+      "slug": "body-move"
     },
     {
       "collectionId": "1882348315",
@@ -55,7 +59,8 @@
       "spotifyUrl": "https://open.spotify.com/album/1irPXN4uwkPgRVlVO0vHtq",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/1d/74/701d74aa-1f93-9dd9-2f9d-edad96e5a9c9/mzaf_2816505064097280941.plus.aac.p.m4a",
-      "previewTrack": "Gen-Z (feat. Duunia)"
+      "previewTrack": "Gen-Z (feat. Duunia)",
+      "slug": "gen-z"
     },
     {
       "collectionId": "1882508182",
@@ -66,7 +71,8 @@
       "spotifyUrl": "https://open.spotify.com/album/43INefBPyEVBZa1oukRRgb",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/28/7f/e0287f3d-f39f-a3c9-565c-ecc358503373/mzaf_18297133033162056891.plus.aac.p.m4a",
-      "previewTrack": "Risk"
+      "previewTrack": "Risk",
+      "slug": "risk"
     },
     {
       "collectionId": "1874092482",
@@ -77,7 +83,8 @@
       "spotifyUrl": "https://open.spotify.com/album/4tSD2VW9HfBBMoeA1sk45a",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/3b/4c/293b4c9d-9013-8538-40e7-2e2aae07e869/mzaf_8772619044765061055.plus.aac.p.m4a",
-      "previewTrack": "Kaya (feat. Phoncedadie & Stupid)"
+      "previewTrack": "Kaya (feat. Phoncedadie & Stupid)",
+      "slug": "kaya"
     },
     {
       "collectionId": "1863298029",
@@ -88,7 +95,8 @@
       "spotifyUrl": "https://open.spotify.com/album/0no3FnOEEC7GPRaXcdrlpk",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/c6/8b/b7c68b2c-26cc-007c-fdfc-f6e2a3ac12bd/mzaf_9311222524469701518.plus.aac.p.m4a",
-      "previewTrack": "Concern"
+      "previewTrack": "Concern",
+      "slug": "concern"
     },
     {
       "collectionId": "1863297945",
@@ -99,7 +107,8 @@
       "spotifyUrl": "https://open.spotify.com/album/0Q2MIjheXzEMY8zusEvRGf",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/8d/05/dc8d0524-9355-ddc1-ec06-88c6645e279e/mzaf_76803054342634429.plus.aac.p.m4a",
-      "previewTrack": "Dogo"
+      "previewTrack": "Dogo",
+      "slug": "dogo"
     },
     {
       "collectionId": "6803605846",
@@ -110,7 +119,8 @@
       "spotifyUrl": "https://open.spotify.com/album/71wzNOlI6lL8u0OtfK9hhI",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/5f/aa/e45faa39-95ba-600d-f86a-dee81a8a17e5/mzaf_1431088743188150890.plus.aac.p.m4a",
-      "previewTrack": "Sign"
+      "previewTrack": "Sign",
+      "slug": "sign"
     },
     {
       "collectionId": "1790458154",
@@ -121,7 +131,8 @@
       "spotifyUrl": "https://open.spotify.com/album/0lXbcLyAUZpOdYTVhzLiWV",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/b0/06/13b0067f-0802-db07-0bb8-2940bac1e516/mzaf_17352781201433346802.plus.aac.p.m4a",
-      "previewTrack": "Addiction"
+      "previewTrack": "Addiction",
+      "slug": "addiction"
     },
     {
       "collectionId": "1776058769",
@@ -132,7 +143,8 @@
       "spotifyUrl": "https://open.spotify.com/album/03tQAzvImDfrXH0vzhTVab",
       "schemaType": "MusicRecording",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/17/4d/66174d58-c9c8-4d98-1fcc-31b103e08f8d/mzaf_3088085849769620329.plus.aac.p.m4a",
-      "previewTrack": "Mood"
+      "previewTrack": "Mood",
+      "slug": "mood"
     },
     {
       "collectionId": "1891600303",
@@ -144,7 +156,8 @@
       "schemaType": "MusicAlbum",
       "releaseType": "EP",
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/d7/2b/fbd72ba9-39a3-ca99-d304-a81c652f2943/mzaf_3035918790585114538.plus.aac.p.m4a",
-      "previewTrack": "No Time"
+      "previewTrack": "No Time",
+      "slug": "june-8th"
     }
   ]
 }
