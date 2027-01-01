@@ -18,6 +18,14 @@ SITE_DESCRIPTION = (
     "Clon Only - msanii wa Afrobeats na Bongo Flava kutoka Tanzania. "
     "Official site of Clon Only, the Tanzanian Afrobeats and Bongo Flava artist."
 )
+ARTIST_SAME_AS = [
+    "https://open.spotify.com/artist/0dAoBT13AT860vuvz4Bzip",
+    "https://music.apple.com/tz/artist/clon/1726079036",
+    "https://youtube.com/@clononly",
+    "https://www.instagram.com/clononly/",
+    "https://www.tiktok.com/@clononly",
+    "https://x.com/mrclononly",
+]
 
 SPOTIFY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>'
 APPLE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>'
@@ -124,11 +132,7 @@ def render_jsonld(releases, overrides):
             "genre": ["Afrobeats", "Bongo Flava", "R&B"],
             "foundingLocation": {"@type": "Place", "name": "Tanzania"},
             "email": "business@clononly.com",
-            "sameAs": [
-                "https://open.spotify.com/artist/0dAoBT13AT860vuvz4Bzip",
-                "https://music.apple.com/tz/artist/clon/1726079036",
-                "https://youtube.com/@clononly",
-            ],
+            "sameAs": list(ARTIST_SAME_AS),
             "member": {"@id": "https://clononly.com/#person"},
             "founder": {"@id": "https://clononly.com/#person"},
         },
@@ -141,11 +145,7 @@ def render_jsonld(releases, overrides):
             "description": "Clon - Musician from Tanzania",
             "nationality": "Tanzania",
             "url": "https://clononly.com/",
-            "sameAs": [
-                "https://open.spotify.com/artist/0dAoBT13AT860vuvz4Bzip",
-                "https://music.apple.com/tz/artist/clon/1726079036",
-                "https://youtube.com/@clononly",
-            ],
+            "sameAs": list(ARTIST_SAME_AS),
         },
         {
             "@type": "Organization",
@@ -258,6 +258,7 @@ def release_jsonld(release, overrides):
             "@id": SITE + "/#artist",
             "name": "Clon Only",
             "url": SITE + "/",
+            "sameAs": list(ARTIST_SAME_AS),
         },
         "sameAs": [release["spotifyUrl"], release["appleUrl"]],
     }
@@ -265,6 +266,17 @@ def release_jsonld(release, overrides):
         node["numTracks"] = release["trackCount"]
     if release.get("releaseType") == "EP":
         node["albumReleaseType"] = "https://schema.org/EPRelease"
+    person = {
+        "@type": "Person",
+        "@id": SITE + "/#person",
+        "name": "Ng'honoli Zengo Kacheli",
+        "alternateName": ["Clon", "Clon Only"],
+        "jobTitle": "Singer-songwriter",
+        "description": "Clon - Musician from Tanzania",
+        "nationality": "Tanzania",
+        "url": SITE + "/",
+        "sameAs": list(ARTIST_SAME_AS),
+    }
     crumbs = {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -272,7 +284,7 @@ def release_jsonld(release, overrides):
             {"@type": "ListItem", "position": 2, "name": title, "item": url},
         ],
     }
-    payload = json.dumps({"@context": "https://schema.org", "@graph": [node, crumbs]}, indent=2, ensure_ascii=False)
+    payload = json.dumps({"@context": "https://schema.org", "@graph": [node, person, crumbs]}, indent=2, ensure_ascii=False)
     return f'<script type="application/ld+json">\n{payload}\n</script>'
 
 
@@ -303,6 +315,8 @@ def render_release_page(release, overrides):
   <meta property="og:image" content="{SITE}/{html.escape(release["cover"], quote=True)}">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="sw_TZ">
+  <meta name="twitter:site" content="@mrclononly">
+  <meta name="twitter:creator" content="@mrclononly">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
