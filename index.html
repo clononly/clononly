@@ -856,7 +856,19 @@
 
 
     .gallery {
-      padding: 4.8rem 0 1.5rem;
+      min-height: 100svh;
+      padding: 1.4rem 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .gallery .kicker,
+    .gallery h2,
+    .gallery-count {
+      width: min(1120px, calc(100% - 2 * var(--pad)));
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .gallery h2 {
@@ -864,36 +876,110 @@
       font-weight: 400;
       font-size: clamp(2rem, 7vw, 2.7rem);
       line-height: 1.1;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1rem;
     }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-      align-items: start;
+    .gallery-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
     }
+
+    .gallery-track {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      padding: 0.6rem 8vw;
+      scrollbar-width: none;
+    }
+
+    .gallery-track::-webkit-scrollbar { display: none; }
 
     .shot {
       display: block;
-      width: 100%;
+      flex: 0 0 80vw;
+      width: 80vw;
+      height: min(62svh, 34rem);
       padding: 0;
       border: 0;
-      background: transparent;
+      background: #0c0c0c;
       color: inherit;
       cursor: zoom-in;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      transform: rotate(-1.6deg) scale(0.96);
+      transform-origin: center center;
+      transition: transform 0.35s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      outline: 1px solid rgba(242, 240, 234, 0.16);
+    }
+
+    .shot.is-active {
+      transform: none;
     }
 
     .shot picture,
     .shot img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
     }
 
-    .shot-tall,
-    .shot-feature,
-    .shot-phone-full { grid-column: 1 / -1; }
+    .shot img {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .gallery-count {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+    }
+
+    .gallery-arrow {
+      display: none;
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 3rem;
+      height: 3rem;
+      border: 0;
+      background: transparent;
+      color: var(--ivory);
+      font: inherit;
+      font-size: 2.2rem;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .gallery-prev { left: 0.4rem; }
+    .gallery-next { right: 0.4rem; }
+
+    @media (min-width: 860px) {
+      .gallery-track { padding-inline: 18vw; }
+      .shot {
+        flex-basis: 64vw;
+        width: 64vw;
+        height: min(68svh, 40rem);
+      }
+      .gallery-arrow { display: block; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-track { scroll-behavior: auto; }
+      .shot { transition: none; transform: none; }
+    }
 
     .lightbox {
       position: fixed;
@@ -1066,18 +1152,6 @@
 
       .grid { grid-template-columns: repeat(4, 1fr); gap: 2.4rem 1.4rem; }
 
-      .gallery-grid {
-        grid-template-columns: repeat(12, 1fr);
-        gap: 1.45rem 1.15rem;
-      }
-
-      .shot-narrow,
-      .shot-phone-full { grid-column: span 4; }
-      .shot-pair { grid-column: span 6; }
-      .shot-solo { grid-column: span 6; }
-      .shot-tall,
-      .shot-feature { grid-column: span 6; }
-
       .lightbox { padding-left: 1.4rem; padding-right: 1.4rem; }
       .lightbox-nav { width: 3rem; height: 3rem; }
 
@@ -1243,10 +1317,12 @@
       </div>
     </section>
 
-    <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
       <p class="kicker">Photographs</p>
       <h2 id="gallery-title">Gallery</h2>
-      <div class="gallery-grid">
+      <div class="gallery-stage">
+        <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous photograph">‹</button>
+        <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Photographs">
         <button class="shot shot-tall" type="button" data-index="0" aria-label="View photograph: Clon Only, Tanzanian Afrobeats artist, in a navy coat and flat cap by a wall at dusk">
           <picture>
             <source type="image/avif" srcset="images/gallery/clon-only-navy-coat-dusk-640.avif 640w, images/gallery/clon-only-navy-coat-dusk-1080.avif 1080w, images/gallery/clon-only-navy-coat-dusk-1600.avif 1600w, images/gallery/clon-only-navy-coat-dusk-1800.avif 1800w" sizes="(min-width: 860px) 46vw, 92vw">
@@ -1331,7 +1407,10 @@
             <img src="images/gallery/clon-only-exhaling-smoke-1080.jpg" srcset="images/gallery/clon-only-exhaling-smoke-640.jpg 640w, images/gallery/clon-only-exhaling-smoke-1080.jpg 1080w" sizes="(min-width: 860px) 46vw, 92vw" width="1080" height="1349" alt="Clon Only, Tanzanian Afrobeats artist, in a grainy black-and-white portrait exhaling smoke" loading="lazy" decoding="async">
           </picture>
         </button>
+        </div>
+        <button class="gallery-arrow gallery-next" type="button" aria-label="Next photograph">›</button>
       </div>
+      <p class="gallery-count" id="gallery-count" aria-live="polite">01 / 12</p>
     </section>
 
     <section class="letter wrap" aria-labelledby="letter-heading">
@@ -1522,8 +1601,66 @@
         if (lightboxOpener) lightboxOpener.focus();
       }
 
+      var galleryTrack = document.getElementById("gallery-track");
+      var galleryCount = document.getElementById("gallery-count");
+      var galleryShots = Array.prototype.slice.call(galleryTrack.querySelectorAll(".shot"));
+      var galleryIndex = 0;
+      var galleryPointerX = null;
+      var galleryMoved = false;
+
+      function padCount(value) {
+        return value < 10 ? "0" + value : String(value);
+      }
+
+      function setGalleryIndex(index) {
+        galleryIndex = Math.max(0, Math.min(galleryShots.length - 1, index));
+        galleryShots.forEach(function (shot, shotIndex) {
+          shot.classList.toggle("is-active", shotIndex === galleryIndex);
+        });
+        galleryCount.textContent = padCount(galleryIndex + 1) + " / " + padCount(galleryShots.length);
+      }
+
+      function scrollGalleryTo(index) {
+        setGalleryIndex(index);
+        var shot = galleryShots[galleryIndex];
+        var left = shot.offsetLeft - (galleryTrack.clientWidth - shot.clientWidth) / 2;
+        galleryTrack.scrollTo({ left: left, behavior: "smooth" });
+      }
+
+      function syncGalleryIndex() {
+        var midpoint = galleryTrack.scrollLeft + galleryTrack.clientWidth / 2;
+        var closest = 0;
+        var closestDistance = Infinity;
+        galleryShots.forEach(function (shot, shotIndex) {
+          var center = shot.offsetLeft + shot.clientWidth / 2;
+          var distance = Math.abs(center - midpoint);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closest = shotIndex;
+          }
+        });
+        setGalleryIndex(closest);
+      }
+
+      galleryTrack.addEventListener("scroll", syncGalleryIndex, { passive: true });
+      galleryTrack.addEventListener("pointerdown", function (event) {
+        galleryPointerX = event.clientX;
+        galleryMoved = false;
+      });
+      galleryTrack.addEventListener("pointermove", function (event) {
+        if (galleryPointerX !== null && Math.abs(event.clientX - galleryPointerX) > 8) galleryMoved = true;
+      });
+      document.querySelector(".gallery-prev").addEventListener("click", function () {
+        scrollGalleryTo(galleryIndex - 1);
+      });
+      document.querySelector(".gallery-next").addEventListener("click", function () {
+        scrollGalleryTo(galleryIndex + 1);
+      });
+      setGalleryIndex(0);
+
       document.querySelectorAll(".shot").forEach(function (button) {
         button.addEventListener("click", function () {
+          if (galleryMoved) return;
           openLightbox(Number(button.getAttribute("data-index")), button);
         });
       });
@@ -1537,7 +1674,15 @@
       });
 
       document.addEventListener("keydown", function (event) {
-        if (lightbox.hidden) return;
+        if (lightbox.hidden) {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          if (event.target && (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA")) return;
+          var galleryBox = document.getElementById("gallery").getBoundingClientRect();
+          if (galleryBox.bottom < 80 || galleryBox.top > window.innerHeight - 80) return;
+          event.preventDefault();
+          scrollGalleryTo(galleryIndex + (event.key === "ArrowRight" ? 1 : -1));
+          return;
+        }
         if (event.key === "Escape") closeLightbox();
         if (event.key === "ArrowLeft") showPhoto(lightboxIndex - 1);
         if (event.key === "ArrowRight") showPhoto(lightboxIndex + 1);
