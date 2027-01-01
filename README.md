@@ -14,12 +14,11 @@ The homepage hero uses a looping muted background:
 
 To replace the film, overwrite those three files and keep the same names. The page already points at them. If the video cannot play, or the visitor prefers reduced motion, the poster stays visible.
 
-## Upcoming album
+## Releases
 
-`I'm Not Normal` has no cover or release date yet. The block is `#upcoming` in `index.html`.
+The homepage release list is generated from `data/releases.json`. Custom titles and credit lines live in `data/overrides.json`. The album stored as Compilation is displayed as `00:00am`.
 
-- To add a cover later, put the file at `images/covers/im-not-normal.webp` and change the upcoming image `src` from `images/clon.webp` to that file.
-- To add a date, edit the `.upcoming-date` text.
+A daily GitHub Actions workflow checks the public iTunes catalog, appends any new release, and regenerates the static HTML, JSON-LD, and sitemap. Existing releases are never removed.
 
 ## Local preview
 
