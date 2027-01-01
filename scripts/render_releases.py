@@ -428,7 +428,7 @@ def render_release_page(release, overrides):
     .crumb {{ margin-top: 1.4rem; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }}
     .crumb a {{ text-decoration: none; }}
     main {{ padding: 2.4rem 0 4rem; text-align: center; }}
-    .cover {{ width: min(78vw, 420px); margin: 0 auto 1.6rem; aspect-ratio: 1; object-fit: cover; background: #111; }}
+    .cover {{ width: min(78vw, 420px); height: auto; margin: 0 auto 1.6rem; }}
     h1 {{
       font-family: "Playfair Display", "Times New Roman", serif;
       font-weight: 400;
