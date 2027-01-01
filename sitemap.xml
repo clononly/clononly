@@ -1,9 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://clononly.com/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-studio-sunglasses-640.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a studio portrait wearing sunglasses against a black background</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-navy-coat-dusk-1800.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a navy coat and flat cap by a wall at dusk</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-green-sweater-cap-1350.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a close portrait wearing a green sweater and flat cap</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-stadium-seats-1350.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, seated in stadium seats in a green sweater</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-stadium-phone-1350.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, looking at a phone while seated in stadium seats</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-wicker-chair-polo-1350.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, seated in a wicker chair in a striped polo and creepers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-wicker-chair-side-1350.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, seated in a wicker chair, cropped side angle</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-green-beanie-hand-1800.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a green beanie with an outstretched hand in the foreground</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-green-beanie-fist-1800.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a green beanie with a fist toward the camera</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-hooded-smoke-1080.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a grainy black-and-white hooded portrait with smoke</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-exhaling-smoke-1080.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a grainy black-and-white portrait exhaling smoke</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://clononly.com/images/gallery/clon-only-sequin-teddy-1920.jpg</image:loc>
+      <image:title>Clon Only, Tanzanian Afrobeats artist, in a sequin top holding a teddy bear, from the 00:00am cover shoot</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/00-00am/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/compilation.webp</image:loc>
+      <image:title>00:00am cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/bantu-queen/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/bantu-queen.webp</image:loc>
+      <image:title>Bantu Queen cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/dimension/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/dimension.webp</image:loc>
+      <image:title>Dimension cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/body-move/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/body-move.webp</image:loc>
+      <image:title>Body Move cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/gen-z/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/gen-z.webp</image:loc>
+      <image:title>Gen-Z cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/risk/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/risk.webp</image:loc>
+      <image:title>Risk cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/kaya/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/kaya.webp</image:loc>
+      <image:title>Kaya cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/concern/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/concern.webp</image:loc>
+      <image:title>Concern cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/dogo/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/dogo.webp</image:loc>
+      <image:title>Dogo cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/sign/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/sign.webp</image:loc>
+      <image:title>Sign cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/addiction/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/addiction.webp</image:loc>
+      <image:title>Addiction cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/mood/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/mood.webp</image:loc>
+      <image:title>Mood cover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clononly.com/music/june-8th/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clononly.com/images/covers/june-8th.webp</image:loc>
+      <image:title>June 8th cover</image:title>
+    </image:image>
   </url>
 </urlset>

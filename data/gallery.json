@@ -1,0 +1,184 @@
+{
+  "photos": [
+    {
+      "id": "01",
+      "source": "clon-only-01.jpg",
+      "slug": "clon-only-studio-sunglasses",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a studio portrait wearing sunglasses against a black background",
+      "caption": "Studio portrait",
+      "span": "narrow",
+      "width": 640,
+      "height": 640,
+      "widths": [
+        640
+      ]
+    },
+    {
+      "id": "02",
+      "source": "clon-only-02.jpg",
+      "slug": "clon-only-navy-coat-dusk",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a navy coat and flat cap by a wall at dusk",
+      "caption": "Navy coat at dusk",
+      "span": "tall",
+      "width": 1800,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1600,
+        1800
+      ]
+    },
+    {
+      "id": "03",
+      "source": "clon-only-03.jpg",
+      "slug": "clon-only-green-sweater-cap",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a close portrait wearing a green sweater and flat cap",
+      "caption": "Green sweater",
+      "span": "narrow",
+      "width": 1350,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1350
+      ]
+    },
+    {
+      "id": "04",
+      "source": "clon-only-04.jpg",
+      "slug": "clon-only-stadium-seats",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, seated in stadium seats in a green sweater",
+      "caption": "Stadium seats",
+      "span": "wide",
+      "width": 1350,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1350
+      ]
+    },
+    {
+      "id": "05",
+      "source": "clon-only-05.jpg",
+      "slug": "clon-only-stadium-phone",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, looking at a phone while seated in stadium seats",
+      "caption": "In the stands",
+      "span": "tall",
+      "width": 1350,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1350
+      ]
+    },
+    {
+      "id": "06",
+      "source": "clon-only-06.jpg",
+      "slug": "clon-only-wicker-chair-polo",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, seated in a wicker chair in a striped polo and creepers",
+      "caption": "Wicker chair",
+      "span": "narrow",
+      "width": 1350,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1350
+      ]
+    },
+    {
+      "id": "07",
+      "source": "clon-only-07.jpg",
+      "slug": "clon-only-wicker-chair-side",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, seated in a wicker chair, cropped side angle",
+      "caption": "Side angle",
+      "span": "tall",
+      "width": 1350,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1350
+      ]
+    },
+    {
+      "id": "08",
+      "source": "clon-only-08.jpg",
+      "slug": "clon-only-green-beanie-hand",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a green beanie with an outstretched hand in the foreground",
+      "caption": "Green beanie",
+      "span": "narrow",
+      "width": 1800,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1600,
+        1800
+      ]
+    },
+    {
+      "id": "09",
+      "source": "clon-only-09.jpg",
+      "slug": "clon-only-green-beanie-fist",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a green beanie with a fist toward the camera",
+      "caption": "Toward the camera",
+      "span": "narrow",
+      "width": 1800,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1600,
+        1800
+      ]
+    },
+    {
+      "id": "10",
+      "source": "clon-only-10.jpg",
+      "slug": "clon-only-hooded-smoke",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a grainy black-and-white hooded portrait with smoke",
+      "caption": "Hooded, in smoke",
+      "span": "narrow",
+      "width": 1080,
+      "height": 1080,
+      "widths": [
+        640,
+        1080
+      ]
+    },
+    {
+      "id": "11",
+      "source": "clon-only-11.jpg",
+      "slug": "clon-only-exhaling-smoke",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a grainy black-and-white portrait exhaling smoke",
+      "caption": "Exhaling smoke",
+      "span": "wide",
+      "width": 1080,
+      "height": 1349,
+      "widths": [
+        640,
+        1080
+      ]
+    },
+    {
+      "id": "12",
+      "source": "clon-only-12.jpg",
+      "slug": "clon-only-sequin-teddy",
+      "alt": "Clon Only, Tanzanian Afrobeats artist, in a sequin top holding a teddy bear, from the 00:00am cover shoot",
+      "caption": "00:00am cover shoot",
+      "span": "feature",
+      "width": 1920,
+      "height": 2400,
+      "widths": [
+        640,
+        1080,
+        1600,
+        1920
+      ]
+    }
+  ]
+}
