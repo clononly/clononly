@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CLON</title>
   <meta name="description" content="Clon is a Tanzanian singer-songwriter. Afrobeats, R&amp;B, and a quiet, curated sound. Listen on Apple Music, Spotify, and YouTube.">
-  <meta name="theme-color" content="#07070a">
+  <meta name="theme-color" content="#070707">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://clononly.com/">
 
@@ -32,7 +32,7 @@
 
   <link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/clon.webp" as="image" type="image/webp">
+  <link rel="preload" href="media/hero-poster.webp" as="image" type="image/webp">
 
   <style>
     @font-face {
@@ -58,19 +58,16 @@
     }
 
     :root {
-      --bg: #07070a;
-      --ivory: #f3efe6;
-      --muted: rgba(243, 239, 230, 0.58);
-      --faint: rgba(243, 239, 230, 0.16);
-      --pad: clamp(1.35rem, 5.4vw, 2rem);
+      --bg: #070707;
+      --ivory: #f2f0ea;
+      --muted: rgba(242, 240, 234, 0.58);
+      --faint: rgba(242, 240, 234, 0.16);
+      --pad: clamp(1.35rem, 5.4vw, 2.2rem);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      background: var(--bg);
-      color-scheme: dark;
-    }
+    html { background: var(--bg); color-scheme: dark; }
 
     body {
       min-height: 100svh;
@@ -84,8 +81,8 @@
       text-rendering: optimizeLegibility;
     }
 
-    img { display: block; max-width: 100%; height: auto; }
-
+    img, video { display: block; max-width: 100%; }
+    img { height: auto; }
     a { color: inherit; }
 
     .sr-only {
@@ -100,39 +97,54 @@
       border: 0;
     }
 
-    .shell {
+    .hero {
       position: relative;
       min-height: 100svh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #050505;
     }
 
-    .portrait-wrap {
-      position: relative;
-      background: var(--bg);
+    .hero-media {
+      position: absolute;
+      inset: 0;
     }
 
-    .portrait {
+    .hero-poster,
+    .hero-video {
       width: 100%;
-      height: auto;
-      aspect-ratio: 800 / 1120;
+      height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 28%;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(7,7,7,0.88) 0%, rgba(7,7,7,0.28) 38%, rgba(7,7,7,0.18) 62%, rgba(7,7,7,0.42) 100%);
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: calc(1.4rem + env(safe-area-inset-top, 0px)) var(--pad) calc(2.2rem + env(safe-area-inset-bottom, 0px));
     }
 
     .wordmark {
-      position: absolute;
-      top: calc(1.15rem + env(safe-area-inset-top, 0px));
-      left: var(--pad);
-      z-index: 2;
       font-family: "Playfair Display", "Times New Roman", serif;
       font-weight: 400;
-      font-size: clamp(3.15rem, 15.2vw, 4.55rem);
+      font-size: clamp(4.2rem, 20vw, 6.4rem);
       line-height: 0.86;
-      letter-spacing: 0.05em;
-      color: var(--ivory);
-    }
-
-    .rail {
-      padding: 2.4rem var(--pad) calc(2.6rem + env(safe-area-inset-bottom, 0px));
+      letter-spacing: 0.06em;
     }
 
     .listen {
@@ -140,30 +152,24 @@
       flex-wrap: nowrap;
       justify-content: space-between;
       gap: 0.5rem 0.85rem;
+      margin-top: 1.5rem;
     }
 
     .listen a {
       display: inline-flex;
       align-items: center;
-      gap: 0.62rem;
+      gap: 0.55rem;
       min-height: 44px;
       text-decoration: none;
       color: var(--ivory);
-      opacity: 0.78;
-      transition: opacity 0.25s ease;
+      opacity: 0.82;
       -webkit-tap-highlight-color: transparent;
     }
 
     .listen a:hover,
-    .listen a:focus-visible {
-      opacity: 1;
-    }
+    .listen a:focus-visible { opacity: 1; }
 
-    .listen svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .listen svg { width: 18px; height: 18px; flex-shrink: 0; }
 
     .listen span {
       font-size: clamp(0.78rem, 3.3vw, 0.92rem);
@@ -171,39 +177,173 @@
       letter-spacing: 0.03em;
     }
 
-    .letter {
-      margin-top: 3.4rem;
-      max-width: 26rem;
+    .wrap {
+      width: min(1120px, calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
     }
 
+    .album {
+      padding: 5.5rem 0 2rem;
+      text-align: center;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .album-cover {
+      width: min(78vw, 420px);
+      margin: 0 auto 1.6rem;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .album h2,
+    .upcoming h2,
     .letter h2 {
       font-family: "Playfair Display", "Times New Roman", serif;
       font-weight: 400;
-      font-size: clamp(1.85rem, 7.2vw, 2.35rem);
-      line-height: 1.18;
       letter-spacing: 0.01em;
     }
 
-    .letter h2 em {
-      font-style: italic;
-      font-weight: 400;
+    .album h2 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; }
+
+    .meta {
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    .signup {
-      margin-top: 1.7rem;
+    .pair {
+      display: inline-flex;
+      gap: 0.85rem;
+      margin-top: 1.15rem;
     }
+
+    .pair a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: var(--ivory);
+      opacity: 0.78;
+      text-decoration: none;
+    }
+
+    .pair a:hover,
+    .pair a:focus-visible { opacity: 1; }
+
+    .pair svg { width: 20px; height: 20px; }
+
+    .singles { padding: 3.5rem 0 2rem; }
+
+    .singles h2 {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 1.1rem;
+    }
+
+    .release img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #111;
+    }
+
+    .release h3 {
+      margin-top: 0.85rem;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .release .meta { font-size: 0.82rem; }
+    .release .pair { margin-top: 0.35rem; }
+
+    .upcoming {
+      padding: 4.5rem 0 2rem;
+    }
+
+    .upcoming-panel {
+      position: relative;
+      min-height: 72svh;
+      overflow: hidden;
+      display: grid;
+      align-items: end;
+      background: #0b0b0b;
+    }
+
+    .upcoming-panel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    .upcoming-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7,7,7,0.9), rgba(7,7,7,0.2) 55%, rgba(7,7,7,0.35));
+    }
+
+    .upcoming-copy {
+      position: relative;
+      z-index: 1;
+      padding: 2.2rem var(--pad) 2.4rem;
+    }
+
+    .upcoming h2 {
+      font-size: clamp(2.4rem, 9vw, 4.4rem);
+      line-height: 0.95;
+    }
+
+    .upcoming-date {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .letter {
+      padding: 4.5rem 0 2rem;
+      max-width: 28rem;
+    }
+
+    .letter h2 {
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      line-height: 1.15;
+    }
+
+    .letter h2 em { font-style: italic; font-weight: 400; }
+
+    .signup { margin-top: 1.7rem; }
 
     .field {
       display: flex;
       align-items: stretch;
       gap: 0.75rem;
       border-bottom: 1px solid var(--faint);
-      padding-bottom: 0.15rem;
     }
 
-    .field:focus-within {
-      border-bottom-color: rgba(243, 239, 230, 0.55);
-    }
+    .field:focus-within { border-bottom-color: rgba(242, 240, 234, 0.55); }
 
     .field input {
       flex: 1;
@@ -215,15 +355,12 @@
       font-family: inherit;
       font-size: 1rem;
       font-weight: 300;
-      letter-spacing: 0.02em;
       padding: 0.85rem 0;
       -webkit-appearance: none;
       appearance: none;
     }
 
-    .field input::placeholder {
-      color: var(--muted);
-    }
+    .field input::placeholder { color: var(--muted); }
 
     .field button {
       flex-shrink: 0;
@@ -232,28 +369,22 @@
       color: var(--ivory);
       font-family: inherit;
       font-size: 0.92rem;
-      font-weight: 400;
       letter-spacing: 0.06em;
       padding: 0.85rem 0 0.85rem 0.4rem;
       cursor: pointer;
       min-height: 44px;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    .field button:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
+    .field button:disabled { opacity: 0.5; cursor: default; }
 
     .status {
       margin-top: 0.95rem;
       color: var(--muted);
       font-size: 0.88rem;
-      letter-spacing: 0.02em;
     }
 
     footer {
-      margin-top: 3.6rem;
+      padding: 2.4rem 0 calc(2.6rem + env(safe-area-inset-bottom, 0px));
       color: var(--muted);
       font-size: 0.78rem;
       letter-spacing: 0.12em;
@@ -265,118 +396,72 @@
     }
 
     .field input:focus-visible,
-    .field button:focus-visible {
-      outline: none;
-    }
+    .field button:focus-visible { outline: none; }
 
-    @media (min-width: 960px), (orientation: landscape) and (max-height: 540px) and (min-width: 640px) {
-      .shell {
-        display: grid;
-        grid-template-columns: minmax(16.5rem, 1fr) auto;
-        min-height: 100svh;
+    @media (min-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(22rem, 1fr) auto;
+        align-items: stretch;
       }
 
-      .portrait-wrap {
+      .hero-media {
+        position: relative;
         grid-column: 2;
-        grid-row: 1;
         height: 100svh;
-        width: calc(100svh * 800 / 1120);
+        width: calc(100svh * 720 / 1280);
         max-width: 52vw;
-        overflow: hidden;
       }
 
-      .portrait {
-        width: 100%;
-        height: 100%;
-        aspect-ratio: auto;
-        object-fit: contain;
-        object-position: center bottom;
+      .hero::after {
+        background: linear-gradient(to right, rgba(7,7,7,0.2), rgba(7,7,7,0) 28%),
+                    linear-gradient(to top, rgba(7,7,7,0.35), rgba(7,7,7,0) 30%);
       }
 
-      .rail {
+      .hero-copy {
         grid-column: 1;
         grid-row: 1;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        min-height: 100svh;
-        padding: clamp(1.6rem, 6vh, 4.5rem) clamp(1.4rem, 5vw, 7.5rem) clamp(1.6rem, 6vh, 4.5rem) clamp(1.4rem, 5.5vw, 6.5rem);
+        padding: 4.5rem clamp(2.4rem, 7vw, 6.5rem);
       }
 
       .wordmark {
-        position: static;
-        font-size: clamp(3.6rem, 9.4vw, 8.6rem);
+        font-size: clamp(5.6rem, 9vw, 8.4rem);
         letter-spacing: 0.08em;
-        margin-bottom: clamp(1.2rem, 3.5vh, 2.6rem);
       }
 
       .listen {
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        gap: 0.15rem;
+        margin-top: 2.4rem;
       }
 
-      .listen svg {
-        width: 20px;
-        height: 20px;
-      }
+      .listen span { font-size: 1rem; }
 
-      .listen span {
-        font-size: 1rem;
-        letter-spacing: 0.04em;
-      }
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 2.4rem 1.4rem; }
 
-      .letter {
-        margin-top: clamp(1.6rem, 5vh, 3.8rem);
-      }
-
-      .letter h2 {
-        font-size: clamp(1.7rem, 3.2vw, 2.45rem);
-      }
-
-      footer {
-        margin-top: clamp(1.6rem, 5vh, 4.2rem);
-      }
+      .upcoming-panel { min-height: 78svh; }
+      .upcoming-copy { padding: 3rem clamp(2.4rem, 7vw, 6.5rem); }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .portrait,
-      .wordmark,
-      .listen,
-      .letter,
-      footer {
-        animation: rise 0.9s ease both;
-      }
-      .wordmark { animation-delay: 0.08s; }
-      .listen { animation-delay: 0.16s; }
-      .letter { animation-delay: 0.24s; }
-      footer { animation-delay: 0.3s; }
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="portrait-wrap">
-      <img
-        class="portrait"
-        src="images/clon.webp"
-        width="800"
-        height="1120"
-        alt="Clon"
-        fetchpriority="high"
-        decoding="async"
-      >
+  <header class="hero">
+    <div class="hero-media">
+      <img class="hero-poster" src="media/hero-poster.webp" width="720" height="1280" alt="">
+      <video class="hero-video" autoplay muted loop playsinline poster="media/hero-poster.jpg" aria-hidden="true">
+        <source src="media/hero-bw.webm" type="video/webm">
+        <source src="media/hero-bw.mp4" type="video/mp4">
+      </video>
     </div>
-
-    <div class="rail">
+    <div class="hero-copy">
       <h1 class="wordmark">CLON</h1>
-
       <nav class="listen" aria-label="Listen">
         <a href="https://music.apple.com/tz/artist/clon/1726079036" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
@@ -391,30 +476,185 @@
           <span>YouTube</span>
         </a>
       </nav>
-
-      <section class="letter" aria-labelledby="letter-heading">
-        <h2 id="letter-heading">Stay close<br>to the <em>sound</em>.</h2>
-        <form class="signup" id="mc-form" novalidate>
-          <label class="sr-only" for="email">Email address</label>
-          <div class="field">
-            <input type="email" id="email" name="EMAIL" placeholder="Email" autocomplete="email" inputmode="email" required>
-            <button type="submit" id="btn-text">Subscribe</button>
-          </div>
-          <input type="hidden" name="u" value="1d998699e582aafed45629b3b">
-          <input type="hidden" name="id" value="70fc43841b">
-          <div class="sr-only" aria-hidden="true">
-            <input type="text" name="b_1d998699e582aafed45629b3b_70fc43841b" tabindex="-1" value="">
-          </div>
-          <p class="status" id="success" hidden></p>
-        </form>
-      </section>
-
-      <footer>Clon</footer>
     </div>
-  </div>
+  </header>
+
+  <main>
+    <section class="album wrap" aria-labelledby="album-title">
+      <p class="kicker">The album</p>
+      <img class="album-cover" src="images/covers/compilation.webp" width="900" height="900" alt="Compilation album cover">
+      <h2 id="album-title">Compilation</h2>
+      <p class="meta">2025 · 10 songs</p>
+      <div class="pair">
+        <a href="https://open.spotify.com/album/1I2cD30o3tZvG3Z9UsLYZB" target="_blank" rel="noopener noreferrer" aria-label="Compilation on Spotify">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </a>
+        <a href="https://music.apple.com/tz/album/compilation/1891687827" target="_blank" rel="noopener noreferrer" aria-label="Compilation on Apple Music">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="singles wrap" aria-labelledby="singles-title">
+      <h2 id="singles-title">Singles</h2>
+      <div class="grid">
+        <article class="release">
+          <img src="images/covers/bantu-queen.webp" width="900" height="900" alt="Bantu Queen cover" loading="lazy">
+          <h3>Bantu Queen</h3>
+          <p class="meta">Cash Mula &amp; Clon · 2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/69jZNz1mrHhwj2pX3NvItn" target="_blank" rel="noopener noreferrer" aria-label="Bantu Queen on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/bantu-queen-single/6825091645" target="_blank" rel="noopener noreferrer" aria-label="Bantu Queen on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/dimension.webp" width="900" height="900" alt="Dimension cover" loading="lazy">
+          <h3>Dimension</h3>
+          <p class="meta">2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/5TSjjbkDWxWXEAOWk0RfMb" target="_blank" rel="noopener noreferrer" aria-label="Dimension on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/dimension-single/6782445236" target="_blank" rel="noopener noreferrer" aria-label="Dimension on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/body-move.webp" width="900" height="900" alt="Body Move cover" loading="lazy">
+          <h3>Body Move</h3>
+          <p class="meta">2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/2MBSLKakKkMDEnSgEo0tM9" target="_blank" rel="noopener noreferrer" aria-label="Body Move on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/body-move-single/1890132366" target="_blank" rel="noopener noreferrer" aria-label="Body Move on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/gen-z.webp" width="900" height="900" alt="Gen-Z cover" loading="lazy">
+          <h3>Gen-Z</h3>
+          <p class="meta">feat. Duunia · 2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/1irPXN4uwkPgRVlVO0vHtq" target="_blank" rel="noopener noreferrer" aria-label="Gen-Z on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/gen-z-feat-duunia-single/1882348315" target="_blank" rel="noopener noreferrer" aria-label="Gen-Z on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/risk.webp" width="900" height="900" alt="Risk cover" loading="lazy">
+          <h3>Risk</h3>
+          <p class="meta">2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/43INefBPyEVBZa1oukRRgb" target="_blank" rel="noopener noreferrer" aria-label="Risk on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/risk-single/1882508182" target="_blank" rel="noopener noreferrer" aria-label="Risk on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/kaya.webp" width="900" height="900" alt="Kaya cover" loading="lazy">
+          <h3>Kaya</h3>
+          <p class="meta">feat. Phoncedadie &amp; Stupid · 2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/4tSD2VW9HfBBMoeA1sk45a" target="_blank" rel="noopener noreferrer" aria-label="Kaya on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/kaya-feat-phoncedadie-stupid-single/1874092482" target="_blank" rel="noopener noreferrer" aria-label="Kaya on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/concern.webp" width="900" height="900" alt="Concern cover" loading="lazy">
+          <h3>Concern</h3>
+          <p class="meta">2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/0no3FnOEEC7GPRaXcdrlpk" target="_blank" rel="noopener noreferrer" aria-label="Concern on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/concern-single/1863298029" target="_blank" rel="noopener noreferrer" aria-label="Concern on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/dogo.webp" width="900" height="900" alt="Dogo cover" loading="lazy">
+          <h3>Dogo</h3>
+          <p class="meta">2026</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/0Q2MIjheXzEMY8zusEvRGf" target="_blank" rel="noopener noreferrer" aria-label="Dogo on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/dogo-single/1863297945" target="_blank" rel="noopener noreferrer" aria-label="Dogo on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/sign.webp" width="900" height="900" alt="Sign cover" loading="lazy">
+          <h3>Sign</h3>
+          <p class="meta">STUP!D &amp; Clon · 2025</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/71wzNOlI6lL8u0OtfK9hhI" target="_blank" rel="noopener noreferrer" aria-label="Sign on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/sign-single/6803605846" target="_blank" rel="noopener noreferrer" aria-label="Sign on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/addiction.webp" width="900" height="900" alt="Addiction cover" loading="lazy">
+          <h3>Addiction</h3>
+          <p class="meta">2025</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/0lXbcLyAUZpOdYTVhzLiWV" target="_blank" rel="noopener noreferrer" aria-label="Addiction on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/addiction-single/1790458154" target="_blank" rel="noopener noreferrer" aria-label="Addiction on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/mood.webp" width="900" height="900" alt="Mood cover" loading="lazy">
+          <h3>Mood</h3>
+          <p class="meta">2024</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/03tQAzvImDfrXH0vzhTVab" target="_blank" rel="noopener noreferrer" aria-label="Mood on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/mood-single/1776058769" target="_blank" rel="noopener noreferrer" aria-label="Mood on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+        <article class="release">
+          <img src="images/covers/june-8th.webp" width="900" height="900" alt="June 8th EP cover" loading="lazy">
+          <h3>June 8th</h3>
+          <p class="meta">EP · 2021</p>
+          <div class="pair">
+            <a href="https://open.spotify.com/album/2Tboz3eaQUDf9Cr1qh76Fn" target="_blank" rel="noopener noreferrer" aria-label="June 8th on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+            <a href="https://music.apple.com/tz/album/june-8th-ep/1891600303" target="_blank" rel="noopener noreferrer" aria-label="June 8th on Apple Music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Upcoming album: swap the image src and .upcoming-date when a cover and date exist. -->
+    <section class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
+      <div class="upcoming-panel">
+        <img src="images/clon.webp" width="800" height="1120" alt="">
+        <div class="upcoming-copy">
+          <p class="kicker">The next album</p>
+          <h2 id="upcoming-title">I'm Not Normal</h2>
+          <p class="upcoming-date">Coming soon</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter wrap" aria-labelledby="letter-heading">
+      <h2 id="letter-heading">Stay close<br>to the <em>sound</em>.</h2>
+      <form class="signup" id="mc-form" novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <div class="field">
+          <input type="email" id="email" name="EMAIL" placeholder="Email" autocomplete="email" inputmode="email" required>
+          <button type="submit" id="btn-text">Subscribe</button>
+        </div>
+        <input type="hidden" name="u" value="1d998699e582aafed45629b3b">
+        <input type="hidden" name="id" value="70fc43841b">
+        <div class="sr-only" aria-hidden="true">
+          <input type="text" name="b_1d998699e582aafed45629b3b_70fc43841b" tabindex="-1" value="">
+        </div>
+        <p class="status" id="success" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap">Clon</footer>
 
   <script>
     (function () {
+      var video = document.querySelector(".hero-video");
+      if (video) {
+        video.muted = true;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          video.pause();
+          video.removeAttribute("autoplay");
+        } else {
+          var play = video.play();
+          if (play && play.catch) play.catch(function () {});
+        }
+      }
+
       var form = document.getElementById("mc-form");
       var email = document.getElementById("email");
       var btn = document.getElementById("btn-text");
