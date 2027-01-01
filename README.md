@@ -1,6 +1,8 @@
-# CLON
+# Clon Only
 
 Static artist site for [clononly.com](https://clononly.com), served by GitHub Pages. No build step.
+
+Search files: `robots.txt`, `sitemap.xml`, `site.webmanifest`, and the JSON-LD block in `index.html`. The booking address is `business@clononly.com`.
 
 ## Hero video
 
