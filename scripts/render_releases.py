@@ -483,8 +483,8 @@ def render_release_page(release, overrides):
 </head>
 <body>
   <header class="wrap">
-    <a class="wordmark" href="/">Clon Only</a>
-    <p class="crumb"><a href="/">Clon Only</a> / {safe_title}</p>
+    <a class="wordmark" href="/">Clon</a>
+    <p class="crumb"><a href="/">Clon</a> / {safe_title}</p>
   </header>
   <main class="wrap">
     <img class="cover" src="{html.escape(cover, quote=True)}" width="900" height="900" alt="{safe_title} cover">
