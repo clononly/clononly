@@ -1,4 +1,4 @@
-const VERSION = "clon-shell-2027-01-02-hero";
+const VERSION = "clon-shell-2027-01-02-release-header";
 const SHELL = [
   "/",
   "/index.html",
