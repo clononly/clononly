@@ -655,7 +655,6 @@
     html.slow-network .hero-video { display: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-video { display: none; }
       .wordmark {
         animation: none;
         background: none;
