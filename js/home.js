@@ -1,31 +1,93 @@
     (function () {
-      function slowNetwork() {
+      function verySlowNetwork() {
         var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         if (!connection) return false;
-        if (connection.saveData) return true;
         var type = String(connection.effectiveType || "");
-        return type === "slow-2g" || type === "2g" || type === "3g";
+        return type === "slow-2g" || type === "2g";
       }
 
-      function showHeroPoster(video) {
+      function keepPosterVisible() {
         document.documentElement.classList.add("slow-network");
-        video.pause();
-        video.removeAttribute("autoplay");
-        video.removeAttribute("src");
-        while (video.firstChild) video.removeChild(video.firstChild);
-        video.load();
+      }
+
+      function showHeroVideo() {
+        document.documentElement.classList.remove("slow-network");
       }
 
       var video = document.querySelector(".hero-video");
       if (video) {
+        var retryTimer = null;
+        var retryAttempt = 0;
+
         video.muted = true;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || slowNetwork()) {
-          showHeroPoster(video);
-        } else {
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("loop", "");
+
+        function playHero() {
+          if (verySlowNetwork()) keepPosterVisible();
+          else showHeroVideo();
+          video.muted = true;
           var play = video.play();
-          if (play && play.catch) play.catch(function () { showHeroPoster(video); });
-          video.addEventListener("error", function () { showHeroPoster(video); });
+          if (play && play.catch) play.catch(function () { scheduleRetry(); });
         }
+
+        function scheduleRetry() {
+          if (retryTimer) return;
+          var delay = Math.min(8000, 400 * Math.pow(2, retryAttempt));
+          retryAttempt += 1;
+          retryTimer = window.setTimeout(function () {
+            retryTimer = null;
+            playHero();
+          }, delay);
+        }
+
+        function retryNow() {
+          if (retryTimer) {
+            window.clearTimeout(retryTimer);
+            retryTimer = null;
+          }
+          playHero();
+        }
+
+        video.addEventListener("playing", function () {
+          retryAttempt = 0;
+          if (!verySlowNetwork()) showHeroVideo();
+        });
+        video.addEventListener("canplay", retryNow);
+        video.addEventListener("ended", function () {
+          video.currentTime = 0;
+          playHero();
+        });
+        video.addEventListener("stalled", scheduleRetry);
+        video.addEventListener("waiting", scheduleRetry);
+        video.addEventListener("error", scheduleRetry);
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") retryNow();
+        });
+        window.addEventListener("online", retryNow);
+
+        function retryOnGesture() {
+          retryNow();
+          window.removeEventListener("touchstart", retryOnGesture);
+          window.removeEventListener("click", retryOnGesture);
+          window.removeEventListener("scroll", retryOnGesture);
+        }
+        window.addEventListener("touchstart", retryOnGesture, { passive: true });
+        window.addEventListener("click", retryOnGesture);
+        window.addEventListener("scroll", retryOnGesture, { passive: true });
+
+        var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (connection && connection.addEventListener) {
+          connection.addEventListener("change", retryNow);
+        }
+
+        if (verySlowNetwork()) keepPosterVisible();
+        playHero();
       }
 
 

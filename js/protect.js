@@ -47,7 +47,8 @@
       retryImage(img);
     });
     var video = document.querySelector(".hero-video");
-    if (video && video.querySelector("source") && video.paused && !document.documentElement.classList.contains("slow-network")) {
+    if (video && video.querySelector("source") && video.paused) {
+      video.muted = true;
       var play = video.play();
       if (play && play.catch) play.catch(function () {});
     }

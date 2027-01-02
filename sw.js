@@ -1,4 +1,4 @@
-const VERSION = "clon-shell-2027-01-02";
+const VERSION = "clon-shell-2027-01-02-hero";
 const SHELL = [
   "/",
   "/index.html",
@@ -63,6 +63,7 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (/\/media\/[^/]+\.(?:mp4|webm)$/i.test(url.pathname)) return;
 
   if (isHTML(request)) {
     event.respondWith(
