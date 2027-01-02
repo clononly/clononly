@@ -34,7 +34,49 @@ BASE_KEYWORDS = [
     "Clon Afrobeats",
     "Ng'honoli Zengo Kacheli",
     "The Genie Star",
+    "Clon singer-songwriter",
+    "Tanzanian singer-songwriter",
+    "Clon Only Tanzania",
 ]
+SITE_LANGUAGES = [
+    "en", "sw", "fr", "es", "pt", "ar", "de", "it", "zh", "ja", "hi", "yo", "zu", "am", "ko", "ru",
+]
+OG_LOCALE_ALTERNATES = [
+    "sw_TZ", "fr_FR", "es_ES", "pt_PT", "ar_AR", "de_DE", "it_IT",
+    "zh_CN", "ja_JP", "hi_IN", "yo_NG", "zu_ZA", "am_ET", "ko_KR", "ru_RU",
+]
+LANGUAGE_DESCRIPTIONS = [
+    ("en", "Clon (Clon Only) is a Tanzanian singer-songwriter blending Afrobeats, Bongo Flava and R&B."),
+    ("sw", "Clon (Clon Only) ni mwimbaji na mtunzi wa nyimbo kutoka Tanzania anayechanganya Afrobeats, Bongo Flava na R&B."),
+    ("fr", "Clon (Clon Only) est un auteur-compositeur-interprète tanzanien qui mêle afrobeats, bongo flava et R&B."),
+    ("es", "Clon (Clon Only) es un cantautor tanzano que combina afrobeats, bongo flava y R&B."),
+    ("pt", "Clon (Clon Only) é um cantor e compositor tanzaniano que mistura afrobeats, bongo flava e R&B."),
+    ("ar", "كلون (Clon Only) مغن وكاتب أغان تنزاني يمزج الأفروبيتس والبونغو فلافا والآر أند بي."),
+    ("de", "Clon (Clon Only) ist ein tansanischer Singer-Songwriter, der Afrobeats, Bongo Flava und R&B verbindet."),
+    ("it", "Clon (Clon Only) è un cantautore tanzaniano che unisce afrobeats, bongo flava e R&B."),
+    ("zh", "Clon（Clon Only）是一位坦桑尼亚唱作人，融合 Afrobeats、Bongo Flava 与 R&B。"),
+    ("ja", "Clon（Clon Only）は、Afrobeats、Bongo Flava、R&Bを融合するタンザニアのシンガーソングライターです。"),
+    ("hi", "Clon (Clon Only) तंजानिया के गायक-गीतकार हैं, जो Afrobeats, Bongo Flava और R&B को मिलाते हैं।"),
+    ("yo", "Clon (Clon Only) jẹ akorin ati akọrin-orin lati Tanzania ti o dapọ Afrobeats, Bongo Flava ati R&B."),
+    ("zu", "Clon (Clon Only) ungumculi waseTanzania ohlanganisa i-Afrobeats, i-Bongo Flava ne-R&B."),
+    ("am", "ክሎን (Clon Only) አፍሮቢትስ፣ ቦንጎ ፍላቫ እና R&Bን የሚያዋህድ የታንዛኒያ ዘፋኝና ደራሲ ነው።"),
+    ("ko", "Clon(Clon Only)은 아프로비츠, 봉고 플라바, R&B를 결합한 탄자니아 싱어송라이터입니다."),
+    ("ru", "Clon (Clon Only) — танзанийский автор-исполнитель, сочетающий афробитс, бонго-флава и R&B."),
+]
+DISAMBIGUATING = "Tanzanian singer-songwriter known as Clon."
+CSP = (
+    "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; "
+    "form-action 'self'; script-src 'self' https://gmail.us5.list-manage.com; "
+    "style-src 'self'; img-src 'self' data:; font-src 'self'; "
+    "media-src 'self' https://audio-ssl.itunes.apple.com; connect-src 'self'; "
+    "worker-src 'self'; manifest-src 'self'"
+)
+RELEASE_CSP = (
+    "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; "
+    "form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+    "font-src 'self'; media-src 'self' https://audio-ssl.itunes.apple.com; "
+    "connect-src 'self'; worker-src 'self'; manifest-src 'self'"
+)
 ARTIST_ALTERNATE_NAMES = [
     "Clon",
     "Clon Only",
@@ -78,6 +120,16 @@ def page_url(release, overrides):
     return f"{SITE}/music/{slug_for(release, overrides)}/"
 
 
+def unique_list(parts):
+    seen = set()
+    ordered = []
+    for part in parts:
+        if part and part not in seen:
+            seen.add(part)
+            ordered.append(part)
+    return ordered
+
+
 def unique_keywords(parts):
     seen = set()
     ordered = []
@@ -104,7 +156,33 @@ def release_keywords(title):
         "Clon Only",
         "The Genie Star",
         "Ng'honoli Zengo Kacheli",
+        "Clon singer-songwriter",
+        "Tanzanian singer-songwriter",
     ])
+
+
+def language_descriptions():
+    return [{"@value": text, "@language": lang} for lang, text in LANGUAGE_DESCRIPTIONS]
+
+
+def identity_descriptions():
+    return [SITE_DESCRIPTION] + language_descriptions()
+
+
+def locale_alternate_tags():
+    return "\n".join(
+        f'  <meta property="og:locale:alternate" content="{locale}">'
+        for locale in OG_LOCALE_ALTERNATES
+    )
+
+
+def logo_object():
+    return {
+        "@type": "ImageObject",
+        "url": "https://clononly.com/images/logo-512.png",
+        "width": 512,
+        "height": 512,
+    }
 
 
 def display(release, overrides):
@@ -183,7 +261,8 @@ def render_jsonld(releases, overrides):
             "url": "https://clononly.com/",
             "logo": "https://clononly.com/images/logo-512.png",
             "image": "https://clononly.com/images/og.jpg",
-            "description": SITE_DESCRIPTION,
+            "description": identity_descriptions(),
+            "disambiguatingDescription": DISAMBIGUATING,
             "keywords": keywords,
             "genre": ["Afrobeats", "Bongo Flava", "R&B"],
             "foundingLocation": {"@type": "Place", "name": "Tanzania"},
@@ -198,9 +277,12 @@ def render_jsonld(releases, overrides):
             "name": "Ng'honoli Zengo Kacheli",
             "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "jobTitle": "Singer-songwriter",
-            "description": "Clon - Musician from Tanzania",
+            "description": ["Clon - Musician from Tanzania"] + language_descriptions(),
+            "disambiguatingDescription": DISAMBIGUATING,
             "nationality": "Tanzania",
             "url": "https://clononly.com/",
+            "image": "https://clononly.com/images/logo-512.png",
+            "logo": logo_object(),
             "keywords": keywords,
             "sameAs": list(ARTIST_SAME_AS),
         },
@@ -222,13 +304,14 @@ def render_jsonld(releases, overrides):
         {
             "@type": "WebSite",
             "@id": "https://clononly.com/#website",
-            "name": list(WEBSITE_NAMES),
-            "alternateName": list(WEBSITE_ALTERNATE_NAMES),
+            "name": SITE_TITLE,
+            "alternateName": unique_list(WEBSITE_NAMES + WEBSITE_ALTERNATE_NAMES + ARTIST_ALTERNATE_NAMES),
             "url": "https://clononly.com/",
-            "description": SITE_DESCRIPTION,
+            "description": identity_descriptions(),
             "keywords": keywords,
-            "inLanguage": ["en", "sw"],
+            "inLanguage": list(SITE_LANGUAGES),
             "publisher": {"@id": "https://clononly.com/#organization"},
+            "image": "https://clononly.com/images/logo-512.png",
         },
     ]
     for release in releases:
@@ -239,7 +322,7 @@ def render_jsonld(releases, overrides):
             "url": page_url(release, overrides),
             "image": "https://clononly.com/" + release["cover"],
             "datePublished": release.get("year"),
-            "byArtist": {"@id": "https://clononly.com/#artist"},
+            "byArtist": {"@id": "https://clononly.com/#artist", "name": "Clon"},
             "sameAs": [release["spotifyUrl"], release["appleUrl"]],
         }
         if title != release["title"]:
@@ -318,6 +401,7 @@ def release_jsonld(release, overrides):
             "name": list(ARTIST_NAMES),
             "alternateName": list(ARTIST_ALTERNATE_NAMES),
             "url": SITE + "/",
+            "disambiguatingDescription": DISAMBIGUATING,
             "keywords": release_keywords(title),
             "sameAs": list(ARTIST_SAME_AS),
         },
@@ -333,9 +417,12 @@ def release_jsonld(release, overrides):
         "name": "Ng'honoli Zengo Kacheli",
         "alternateName": list(ARTIST_ALTERNATE_NAMES),
         "jobTitle": "Singer-songwriter",
-        "description": "Clon - Musician from Tanzania",
+        "description": ["Clon - Musician from Tanzania"] + language_descriptions(),
+        "disambiguatingDescription": DISAMBIGUATING,
         "nationality": "Tanzania",
         "url": SITE + "/",
+        "image": SITE + "/images/logo-512.png",
+        "logo": logo_object(),
         "keywords": release_keywords(title),
         "sameAs": list(ARTIST_SAME_AS),
     }
@@ -364,6 +451,8 @@ def render_release_page(release, overrides):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="{RELEASE_CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{page_title}</title>
   <meta name="description" content="{description}">
   <meta name="keywords" content="{keywords}">
@@ -379,7 +468,7 @@ def render_release_page(release, overrides):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{SITE}/{html.escape(release["cover"], quote=True)}">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:locale:alternate" content="sw_TZ">
+{locale_alternate_tags()}
   <meta name="twitter:site" content="@mrclononly">
   <meta name="twitter:creator" content="@mrclononly">
   <meta name="twitter:title" content="{page_title}">
@@ -388,72 +477,9 @@ def render_release_page(release, overrides):
   <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{html.escape(cover, quote=True)}" as="image" type="image/webp">
+  <link rel="stylesheet" href="/css/release.css">
+  <script src="/js/protect.js"></script>
   {release_jsonld(release, overrides)}
-  <style>
-    @font-face {{
-      font-family: "Playfair Display";
-      src: url("/fonts/playfair-display.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }}
-    @font-face {{
-      font-family: "Outfit";
-      src: url("/fonts/outfit.woff2") format("woff2");
-      font-weight: 300;
-      font-style: normal;
-      font-display: swap;
-    }}
-    :root {{ --bg: #070707; --ivory: #f2f0ea; --muted: rgba(242, 240, 234, 0.58); }}
-    *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    html {{ background: var(--bg); color-scheme: dark; }}
-    body {{
-      min-height: 100svh;
-      background: var(--bg);
-      color: var(--ivory);
-      font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-      font-weight: 300;
-      line-height: 1.5;
-    }}
-    img {{ display: block; max-width: 100%; height: auto; }}
-    a {{ color: inherit; }}
-    .wrap {{ width: min(1120px, calc(100% - 2.7rem)); margin: 0 auto; }}
-    header {{ padding: 1.6rem 0 0; }}
-    .wordmark {{
-      font-family: "Playfair Display", "Times New Roman", serif;
-      font-size: 1.4rem;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-    }}
-    .crumb {{ margin-top: 1.4rem; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }}
-    .crumb a {{ text-decoration: none; }}
-    main {{ padding: 2.4rem 0 4rem; text-align: center; }}
-    .cover {{ width: min(78vw, 420px); height: auto; margin: 0 auto 1.6rem; }}
-    h1 {{
-      font-family: "Playfair Display", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(2.2rem, 7vw, 3.4rem);
-      line-height: 1.05;
-    }}
-    .meta {{ margin-top: 0.55rem; color: var(--muted); }}
-    .pair {{ display: inline-flex; gap: 0.85rem; margin-top: 1.15rem; }}
-    .pair a, .preview {{
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; color: var(--ivory); opacity: 0.78; text-decoration: none;
-    }}
-    .preview {{ position: relative; padding: 0; border: 0; background: none; cursor: pointer; }}
-    .preview .icon-pause {{ display: none; }}
-    .preview.is-playing .icon-play {{ display: none; }}
-    .preview.is-playing .icon-pause {{ display: block; }}
-    .preview svg {{ width: 18px; height: 18px; }}
-    .preview-progress {{
-      position: absolute; left: 11px; right: 11px; bottom: 7px; height: 1px;
-      background: rgba(242, 240, 234, 0.22); opacity: 0;
-    }}
-    .preview.is-playing .preview-progress, .preview.is-paused .preview-progress {{ opacity: 1; }}
-    .preview-progress span {{ display: block; height: 100%; width: 0; background: var(--ivory); }}
-    .pair svg {{ width: 20px; height: 20px; }}
-  </style>
 </head>
 <body>
   <header class="wrap">
@@ -468,58 +494,7 @@ def render_release_page(release, overrides):
       {links(release, title)}
     </div>
   </main>
-  <script>
-    (function () {{
-      var previewAudio = new Audio();
-      var previewButton = null;
-      function setPreviewState(button, playing, paused) {{
-        if (!button) return;
-        button.classList.toggle("is-playing", playing);
-        button.classList.toggle("is-paused", paused);
-        button.setAttribute("aria-pressed", playing ? "true" : "false");
-        var label = button.getAttribute("data-title") || "preview";
-        button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + label + " preview");
-      }}
-      function stopPreview() {{
-        previewAudio.pause();
-        if (previewButton) {{
-          var bar = previewButton.querySelector(".preview-progress span");
-          if (bar) bar.style.width = "0%";
-          setPreviewState(previewButton, false, false);
-        }}
-        previewButton = null;
-      }}
-      document.querySelectorAll(".preview").forEach(function (button) {{
-        var label = button.getAttribute("aria-label") || "";
-        button.setAttribute("data-title", label.replace(/^Play /, "").replace(/ preview$/, ""));
-        button.addEventListener("click", function () {{
-          var src = button.getAttribute("data-preview");
-          if (!src) return;
-          if (previewButton === button && !previewAudio.paused) {{
-            previewAudio.pause();
-            setPreviewState(button, false, true);
-            return;
-          }}
-          if (previewButton === button && previewAudio.paused && previewAudio.currentTime > 0) {{
-            previewAudio.play();
-            setPreviewState(button, true, false);
-            return;
-          }}
-          stopPreview();
-          previewButton = button;
-          previewAudio.src = src;
-          previewAudio.play();
-          setPreviewState(button, true, false);
-        }});
-      }});
-      previewAudio.addEventListener("timeupdate", function () {{
-        if (!previewButton || !previewAudio.duration) return;
-        var bar = previewButton.querySelector(".preview-progress span");
-        if (bar) bar.style.width = ((previewAudio.currentTime / previewAudio.duration) * 100).toFixed(2) + "%";
-      }});
-      previewAudio.addEventListener("ended", stopPreview);
-    }})();
-  </script>
+  <script src="/js/release.js"></script>
 </body>
 </html>
 '''
