@@ -11,6 +11,7 @@ INDEX = ROOT / "index.html"
 RELEASES = ROOT / "data" / "releases.json"
 OVERRIDES = ROOT / "data" / "overrides.json"
 GALLERY = ROOT / "data" / "gallery.json"
+SAMEAS = ROOT / "data" / "sameas.json"
 SITEMAP = ROOT / "sitemap.xml"
 MUSIC = ROOT / "music"
 SITE = "https://clononly.com"
@@ -184,6 +185,24 @@ def locale_alternate_tags():
     )
 
 
+def load_sameas():
+    if SAMEAS.exists():
+        return json.loads(SAMEAS.read_text())
+    return {"artist_sameAs": [], "release_sameAs": {}}
+
+
+def artist_same_as():
+    return unique_list(list(ARTIST_SAME_AS) + list(load_sameas().get("artist_sameAs") or []))
+
+
+def release_same_as(release, overrides):
+    slug = slug_for(release, overrides)
+    urls = [release.get("spotifyUrl"), release.get("appleUrl"), release.get("youtubeUrl")]
+    urls.extend(release.get("sameAs") or [])
+    urls.extend((load_sameas().get("release_sameAs") or {}).get(slug) or [])
+    return unique_list([url for url in urls if url])
+
+
 def logo_object():
     return {
         "@type": "ImageObject",
@@ -276,7 +295,7 @@ def render_jsonld(releases, overrides):
             "foundingLocation": {"@type": "Place", "name": "Tanzania"},
             "email": "business@clononly.com",
             "identifier": dict(ISNI_IDENTIFIER),
-            "sameAs": list(ARTIST_SAME_AS),
+            "sameAs": artist_same_as(),
             "member": {"@id": "https://clononly.com/#person"},
             "founder": {"@id": "https://clononly.com/#person"},
         },
@@ -294,7 +313,7 @@ def render_jsonld(releases, overrides):
             "logo": logo_object(),
             "keywords": keywords,
             "identifier": dict(ISNI_IDENTIFIER),
-            "sameAs": list(ARTIST_SAME_AS),
+            "sameAs": artist_same_as(),
         },
         {
             "@type": "Organization",
@@ -333,10 +352,12 @@ def render_jsonld(releases, overrides):
             "image": "https://clononly.com/" + release["cover"],
             "datePublished": release.get("year"),
             "byArtist": {"@id": "https://clononly.com/#artist", "name": "Clon"},
-            "sameAs": [release["spotifyUrl"], release["appleUrl"]],
+            "sameAs": release_same_as(release, overrides),
         }
         if title != release["title"]:
             node["alternateName"] = release["title"]
+        elif slug_for(release, overrides) == "00-00am":
+            node["alternateName"] = "Compilation"
         if release.get("trackCount") and release.get("schemaType") == "MusicAlbum":
             node["numTracks"] = release["trackCount"]
         if release.get("releaseType") == "EP":
@@ -414,10 +435,14 @@ def release_jsonld(release, overrides):
             "disambiguatingDescription": DISAMBIGUATING,
             "keywords": release_keywords(title),
             "identifier": dict(ISNI_IDENTIFIER),
-            "sameAs": list(ARTIST_SAME_AS),
+            "sameAs": artist_same_as(),
         },
-        "sameAs": [release["spotifyUrl"], release["appleUrl"]],
+        "sameAs": release_same_as(release, overrides),
     }
+    if title != release["title"]:
+        node["alternateName"] = release["title"]
+    elif slug_for(release, overrides) == "00-00am":
+        node["alternateName"] = "Compilation"
     if release.get("trackCount") and release.get("schemaType") == "MusicAlbum":
         node["numTracks"] = release["trackCount"]
     if release.get("releaseType") == "EP":
@@ -436,7 +461,7 @@ def release_jsonld(release, overrides):
         "logo": logo_object(),
         "keywords": release_keywords(title),
         "identifier": dict(ISNI_IDENTIFIER),
-        "sameAs": list(ARTIST_SAME_AS),
+        "sameAs": artist_same_as(),
     }
     crumbs = {
         "@type": "BreadcrumbList",

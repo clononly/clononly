@@ -101,6 +101,19 @@ def spotify_catalog():
     return catalog
 
 
+def youtube_url_for(title):
+    query = urllib.parse.urlencode({"search_query": f"Clon {title}"})
+    try:
+        page = fetch(f"https://www.youtube.com/results?{query}")
+    except Exception as exc:
+        print(f"youtube lookup failed for {title}: {exc}")
+        return None
+    match = re.search(r"watch\?v=([A-Za-z0-9_-]{11})", page)
+    if not match:
+        return None
+    return f"https://www.youtube.com/watch?v={match.group(1)}"
+
+
 def spotify_url_for(title, catalog):
     key = normalize(title)
     for name, album_id in catalog:
@@ -197,6 +210,9 @@ def sync():
             "spotifyUrl": spotify_url_for(apple_title, catalog) if catalog else spotify_url_for(title, catalog),
             "schemaType": kind,
         }
+        youtube_url = youtube_url_for(title)
+        if youtube_url:
+            entry["youtubeUrl"] = youtube_url
         if collection.get("trackCount"):
             entry["trackCount"] = collection["trackCount"]
         if apple_title.endswith(" - EP"):
