@@ -3,6 +3,7 @@
 
 import json
 import re
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -138,6 +139,20 @@ def year_of(collection):
     return stamp[:4]
 
 
+def bump_service_worker():
+    path = ROOT / "sw.js"
+    text = path.read_text()
+    stamp = date.today().isoformat()
+    version = f"clon-shell-{stamp}-releases"
+    if f'const VERSION = "{version}";' in text:
+        version = f"{version}-{int(time.time())}"
+    updated = re.sub(r'const VERSION = "[^"]+";', f'const VERSION = "{version}";', text, count=1)
+    if updated == text:
+        raise SystemExit("service worker cache version was not updated")
+    path.write_text(updated)
+    print("service worker", version)
+
+
 def update_sitemap():
     text = SITEMAP.read_text()
     today = date.today().isoformat()
@@ -202,6 +217,7 @@ def sync():
     payload["releases"] = featured + added + rest
     RELEASES.write_text(json.dumps(payload, indent=2) + "\n")
     update_sitemap()
+    bump_service_worker()
     print("added", ", ".join(item["title"] for item in added))
     return len(added)
 
